@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Palette: white, black, gold; fonts: Cormorant Garamond + Montserrat */
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-nav: var(--font-montserrat), system-ui, sans-serif;
+  --color-paper: #ffffff;
+  --color-cream: #f5f5f5;
+  --color-ink: #111111;
+  --color-gold: #c9a24a;      /* backgrounds, borders, hover */
+  --color-gold-deep: #9a7a2c; /* gold text on white (readable contrast) */
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.125rem;
+}
+
+html { scroll-behavior: smooth; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 2px;
+}
+
+/* Custom chevron so every <select> looks the same in all browsers */
+.select-field {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23111111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M1 1.5l5 5 5-5'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 12px 8px;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+.select-field-sm { background-position: right 0 center; padding-right: 1.5rem; }
